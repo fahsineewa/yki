@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hauska YKI — Finnish for Beginners</title>
+    <meta name="description" content="A fun one-pager to learn Finnish for beginners and prepare for the YKI exam." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #1a0b2e; /* deep purple */
+            --panel: #2d1b4e; /* purple-900 */
+            --card: #1f0f3a; /* deep purple-blue */
+            --text: #f8fafc; /* slate-50 */
+            --muted: #cbd5e1; /* slate-300 */
+            --brand: #ec4899; /* pink-500 */
+            --accent: #a855f7; /* purple-500 */
+            --good: #10b981; /* emerald-500 */
+            --warn: #f59e0b; /* amber-500 */
+            --bad: #ef4444;  /* red-500 */
+            --shadow: 0 10px 30px rgba(0,0,0,0.35);
+            --radius: 14px;
+        }
+
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            font-family: 'Nunito', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            color: var(--text);
+            background: radial-gradient(1200px 700px at 10% -10%, #4c1d95 0%, transparent 60%),
+                        radial-gradient(900px 500px at 110% 0%, #7c3aed 0%, transparent 60%),
+                        var(--bg);
+            line-height: 1.6;
+        }
+
+        header.hero {
+            position: relative;
+            padding: 64px 20px 32px;
+            text-align: center;
+            overflow: hidden;
+        }
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(236, 72, 153, 0.12);
+            color: #fce7f3;
+            border: 1px solid rgba(236, 72, 153, 0.25);
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+        .title {
+            font-size: clamp(28px, 5vw, 54px);
+            margin: 18px 0 10px;
+            letter-spacing: 0.4px;
+        }
+        .subtitle { color: var(--muted); margin: 0 auto; max-width: 720px; }
+
+        nav.sticky {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(8px);
+            background: rgba(45, 27, 78, 0.6);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        nav.sticky .wrap {
+            display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: center;
+            padding: 10px 14px;
+            max-width: 1100px; margin: 0 auto;
+        }
+        nav.sticky a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 8px 12px;
+            border-radius: 10px;
+        }
+        nav.sticky a:hover { background: rgba(255,255,255,0.06); }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 28px 18px 80px; }
+        section { margin: 28px 0; }
+        .section-title {
+            font-size: 22px; margin: 0 0 14px; font-weight: 800; letter-spacing: 0.3px;
+        }
+        .card {
+            background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: var(--radius);
+            padding: 16px;
+            box-shadow: var(--shadow);
+        }
+        .grid { display: grid; gap: 14px; }
+        .grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+        .grid.cols-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+        .btn {
+            appearance: none; border: none; outline: none; cursor: pointer;
+            padding: 10px 14px; border-radius: 12px; font-weight: 800; letter-spacing: 0.2px;
+            color: #ffffff; background: linear-gradient(180deg, var(--brand), #be185d);
+            box-shadow: 0 8px 18px rgba(236, 72, 153, 0.25);
+        }
+        .btn.alt { background: linear-gradient(180deg, #c084fc, #a855f7); color: #ffffff; }
+        .btn.ghost { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.16); }
+        .btn.small { padding: 8px 10px; font-size: 13px; border-radius: 10px; }
+
+        .flashcard {
+            padding: 18px; border-radius: 14px; background: #1f0f3a; border: 1px solid rgba(255,255,255,0.06);
+            display: flex; flex-direction: column; gap: 10px; justify-content: space-between;
+            min-height: 120px;
+        }
+        .flash-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+        .fi { font-size: 20px; font-weight: 800; }
+        .en { font-size: 14px; color: var(--muted); }
+        .tag { font-size: 12px; padding: 4px 8px; border-radius: 999px; background: rgba(168,85,247,.14); color: #e9d5ff; border: 1px solid rgba(168,85,247,.3); }
+
+        .quiz { display: flex; flex-direction: column; gap: 10px; }
+        .quiz input, .quiz select, .quiz textarea {
+            width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.04); color: var(--text); font-family: inherit; font-size: 14px;
+        }
+        .quiz .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+        .choice { padding: 10px; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); cursor: pointer; }
+        .choice.correct { border-color: rgba(16,185,129,0.6); background: rgba(16,185,129,0.08); }
+        .choice.wrong { border-color: rgba(239,68,68,0.6); background: rgba(239,68,68,0.08); }
+
+        .pillbar { display: flex; gap: 10px; flex-wrap: wrap; }
+        .pillbar .pill { cursor: pointer; user-select: none; }
+        .pillbar .pill:hover { background: rgba(236, 72, 153, 0.2); border-color: rgba(236, 72, 153, 0.4); }
+
+        .kpi { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+        .xpbar { position: relative; height: 12px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; flex: 1; }
+        .xpbar > span { position: absolute; inset: 0; width: 0%; background: linear-gradient(90deg, var(--brand), var(--accent)); }
+        .xpnum { font-weight: 800; color: #fce7f3; }
+
+        .two-col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
+        @media (max-width: 920px) { .two-col { grid-template-columns: 1fr; } }
+        .muted { color: var(--muted); }
+        .tip { font-size: 13px; color: #e9d5ff; }
+        .success { color: var(--good); }
+        .warning { color: var(--warn); }
+
+        .footer { text-align: center; color: var(--muted); font-size: 12px; padding: 24px; }
+        
+        /* Girl theme enhancements */
+        .card:hover { border-color: rgba(236, 72, 153, 0.2); }
+        .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 25px rgba(236, 72, 153, 0.3); }
+        .choice:hover { background: rgba(236, 72, 153, 0.08); border-color: rgba(236, 72, 153, 0.3); }
+
+        /* Confetti */
+        .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+        .confetti span { position: absolute; top: -10px; font-size: 18px; will-change: transform, opacity; }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="pill">🇫🇮 YKI Prep • Beginner Friendly</div>
+        <h1 class="title">Hauska YKI — Learn Finnish the fun way</h1>
+        <p class="subtitle">Bite-sized Finnish with flashcards, mini-quizzes, and YKI-style practice. Click to hear Finnish, type your answers, and earn XP. Perfect for beginners! 💙 Onnea matkaan!</p>
+        <div class="kpi" style="margin-top:18px;">
+            <div class="xpbar" aria-label="Progress"><span id="xpFill"></span></div>
+            <div class="xpnum" id="xpNum">0 XP</div>
+            <button class="btn small ghost" id="resetProgress">Reset</button>
+        </div>
+    </header>
+
+    <nav class="sticky">
+        <div class="wrap">
+            <a href="#flashcards">Phrases</a>
+            <a href="#pronunciation">Pronunciation</a>
+            <a href="#numbers">Numbers</a>
+            <a href="#grammar">Grammar</a>
+            <a href="#yki">YKI Tips</a>
+            <a href="#speaking">Speaking</a>
+            <a href="#writing">Writing</a>
+            <a href="#reading">Reading</a>
+            <a href="#listening">Listening</a>
+            <a href="#fun-quiz">Quiz</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="flashcards">
+            <h2 class="section-title">Core phrases — Tap and listen</h2>
+            <div class="pillbar" id="catBar"></div>
+            <div class="grid cols-3" id="cardGrid" style="margin-top:12px;"></div>
+            <div style="display:flex; gap:10px; margin-top:10px;">
+                <button class="btn small" id="shuffleCards">Shuffle</button>
+                <button class="btn small alt" id="quizFromCards">Quick quiz</button>
+            </div>
+        </section>
+
+        <section id="pronunciation">
+            <h2 class="section-title">Pronunciation quickies</h2>
+            <div class="grid cols-3">
+                <div class="card">
+                    <strong>Vowels ä, ö, y</strong>
+                    <p class="muted">Front vowels: ä like a in “cat”, ö like u in “burn”, y rounded i.</p>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button class="btn small ghost speak" data-text="ä, ääni, käärme">Say ä</button>
+                        <button class="btn small ghost speak" data-text="ö, työ, köyhä">Say ö</button>
+                        <button class="btn small ghost speak" data-text="y, yksi, kylmä">Say y</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <strong>Double letters matter</strong>
+                    <p class="muted">Tuli (fire) vs. tuuli (wind). Stress is always on the first syllable.</p>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button class="btn small ghost speak" data-text="tuli, tuuli, tulla">Examples</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <strong>R and J</strong>
+                    <p class="muted">R is rolled, J sounds like English Y. <span class="tip">Hyvä! Joo!</span></p>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button class="btn small ghost speak" data-text="r, hyvä, rikki">R</button>
+                        <button class="btn small ghost speak" data-text="j, jäätelö, joo">J</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="numbers">
+            <h2 class="section-title">Numbers — Type it in Finnish</h2>
+            <div class="card quiz">
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                    <div>Number:</div>
+                    <div id="numTarget" style="font-weight:800; font-size:20px;">—</div>
+                    <button class="btn small ghost" id="newNumber">New</button>
+                </div>
+                <input id="numAnswer" placeholder="e.g. kaksikymmentäkolme" autocomplete="off" />
+                <div id="numFeedback" class="tip">Use lowercase, no hyphens.</div>
+            </div>
+        </section>
+
+        <section id="grammar">
+            <h2 class="section-title">Grammar nano</h2>
+            <div class="two-col">
+                <div class="card">
+                    <strong>Pronouns + olla (to be)</strong>
+                    <div class="grid" style="margin-top:8px; grid-template-columns: repeat(2, 1fr); gap:8px;">
+                        <div class="tip">minä olen</div><div class="muted">I am</div>
+                        <div class="tip">sinä olet</div><div class="muted">you are</div>
+                        <div class="tip">hän on</div><div class="muted">he/she is</div>
+                        <div class="tip">me olemme</div><div class="muted">we are</div>
+                        <div class="tip">te olette</div><div class="muted">you (pl) are</div>
+                        <div class="tip">he ovat</div><div class="muted">they are</div>
+                    </div>
+                    <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+                        <button class="btn small ghost speak" data-text="Minä olen opiskelija. Sinä olet opettaja.">Speak</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <strong>Places: in, from, to</strong>
+                    <p class="muted">Where? -ssa/ssä (in). From where? -sta/stä. To where? -an/-en/-on/-in.</p>
+                    <div class="grid cols-2" style="margin-top:8px;">
+                        <div class="tip">koulussa → koulusta → kouluun</div>
+                        <div class="tip">Suomessa → Suomesta → Suomeen</div>
+                        <div class="tip">ravintolassa → ravintolasta → ravintolaan</div>
+                        <div class="tip">kotiassa (kotona) → kotoa → kotiin</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="yki">
+            <h2 class="section-title">YKI exam — What to expect</h2>
+            <div class="grid cols-3">
+                <div class="card">
+                    <strong>Parts</strong>
+                    <ul class="muted">
+                        <li>Listening — everyday situations</li>
+                        <li>Reading — short texts, notices</li>
+                        <li>Writing — short messages, forms, opinions</li>
+                        <li>Speaking — dialogues, monologues</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <strong>Tips</strong>
+                    <ul class="muted">
+                        <li>Keep it simple and clear</li>
+                        <li>Use basic connectors: ja, mutta, koska</li>
+                        <li>Check verbs: tense + person</li>
+                        <li>Numbers, dates, times are common!</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <strong>Strategy</strong>
+                    <ul class="muted">
+                        <li>Plan → Speak/Write → Check quickly</li>
+                        <li>Stay on topic; give 2–3 points</li>
+                        <li>If stuck, rephrase: Anteeksi, voitko toistaa?</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="speaking">
+            <h2 class="section-title">Speaking practice — 2 minutes</h2>
+            <div class="card">
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                    <button class="btn small" id="newPrompt">New prompt</button>
+                    <button class="btn small alt" id="startTimer">Start 2:00</button>
+                    <button class="btn small ghost" id="sayPrompt">Speak prompt</button>
+                    <div class="tip">Structure: aloitus → 2–3 pointtia → lopetus</div>
+                    <div style="margin-left:auto; font-weight:800;" id="timer">02:00</div>
+                </div>
+                <div id="prompt" style="margin-top:10px; font-weight:700;">Describe your daily routine in Finnish.</div>
+            </div>
+        </section>
+
+        <section id="writing">
+            <h2 class="section-title">Writing practice — 60–120 words</h2>
+            <div class="card quiz">
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                    <select id="writePrompt"></select>
+                    <button class="btn small ghost" id="saveDraft">Save</button>
+                    <button class="btn small" id="clearDraft">Clear</button>
+                    <div style="margin-left:auto; font-weight:800;" id="wordCount">0 words</div>
+                </div>
+                <textarea id="writeArea" rows="8" placeholder="Kirjoita teksti tähän…"></textarea>
+                <div id="rangeHint" class="tip">Aim for 60–120 words. Keep sentences short.</div>
+            </div>
+        </section>
+
+        <section id="reading">
+            <h2 class="section-title">Reading mini</h2>
+            <div class="card quiz">
+                <div id="readText" class="muted">—</div>
+                <div id="readQuestion" style="font-weight:700;">—</div>
+                <div class="choices" id="readChoices"></div>
+            </div>
+        </section>
+
+        <section id="listening">
+            <h2 class="section-title">Listening mini</h2>
+            <div class="card quiz">
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                    <button class="btn small" id="playClip">Play clip</button>
+                    <div class="muted">Then answer:</div>
+                </div>
+                <div id="listenQuestion" style="font-weight:700;">—</div>
+                <div class="choices" id="listenChoices"></div>
+            </div>
+        </section>
+
+        <section id="fun-quiz">
+            <h2 class="section-title">Fun Finnish Quiz — Test your knowledge! 🎯</h2>
+            <div class="card quiz">
+                <div id="quizQuestion" style="font-weight:700; margin-bottom:12px;">—</div>
+                <div class="choices" id="quizChoices"></div>
+                <div style="display:flex; gap:10px; margin-top:12px;">
+                    <button class="btn small" id="nextQuiz">Next Question</button>
+                    <div class="tip" id="quizScore">Score: 0/0</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="footer">Made with 💙💖 for Finnish learners. Tsemppiä YKIin! 🌸</div>
+    </main>
+
+    <div class="confetti" id="confetti"></div>
+
+    <script>
+        // Utilities and state
+        const $ = (q) => document.querySelector(q);
+        const $$ = (q) => document.querySelectorAll(q);
+        const state = {
+            xp: Number(localStorage.getItem('xp') || 0),
+            ttsEnabled: 'speechSynthesis' in window,
+        };
+
+        function updateXP(delta = 0) {
+            state.xp = Math.max(0, state.xp + delta);
+            localStorage.setItem('xp', String(state.xp));
+            const max = 300; // arbitrary level cap
+            const pct = Math.min(100, Math.round((state.xp / max) * 100));
+            $('#xpFill').style.width = pct + '%';
+            $('#xpNum').textContent = state.xp + ' XP';
+            if (delta > 0 && pct % 25 === 0) burstConfetti();
+        }
+
+        function speak(text, lang = 'fi-FI') {
+            if (!state.ttsEnabled) return;
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = lang;
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utter);
+        }
+
+        function burstConfetti() {
+            const root = $('#confetti');
+            const pieces = 24;
+            for (let i = 0; i < pieces; i++) {
+                const el = document.createElement('span');
+                el.textContent = ['🎉','✨','🇫🇮','💖','🌸','💜','🦄','🎀'][Math.floor(Math.random()*8)];
+                el.style.left = Math.random()*100 + '%';
+                el.style.transition = 'transform 1.6s ease-in, opacity 1.6s ease-in';
+                root.appendChild(el);
+                requestAnimationFrame(() => {
+                    el.style.transform = `translateY(${window.innerHeight + 50}px) rotate(${Math.random()*360}deg)`;
+                    el.style.opacity = '0';
+                });
+                setTimeout(() => el.remove(), 1700);
+            }
+        }
+
+        // Flashcards
+        const cards = [
+            { fi: 'Hei! Mitä kuuluu?', en: 'Hi! How are you?', cat: 'greetings' },
+            { fi: 'Kiitos, hyvää. Entä sinulle?', en: 'Thanks, good. And you?', cat: 'greetings' },
+            { fi: 'Minun nimi on…', en: 'My name is…', cat: 'greetings' },
+            { fi: 'Missä on vessa?', en: 'Where is the toilet?', cat: 'survival' },
+            { fi: 'Paljonko tämä maksaa?', en: 'How much is this?', cat: 'survival' },
+            { fi: 'Haluaisin kahvin, kiitos.', en: 'I would like a coffee, please.', cat: 'food' },
+            { fi: 'Ymmärrätkö englantia?', en: 'Do you understand English?', cat: 'survival' },
+            { fi: 'Olen Suomesta / Nigeriasta.', en: 'I am from Finland / Nigeria.', cat: 'self' },
+            { fi: 'Asun Helsingissä.', en: 'I live in Helsinki.', cat: 'self' },
+            { fi: 'Työskentelen opettajana.', en: 'I work as a teacher.', cat: 'self' },
+            { fi: 'Mitä teet vapaa-ajalla?', en: 'What do you do in your free time?', cat: 'small talk' },
+            { fi: 'Pidän musiikista ja urheilusta.', en: 'I like music and sports.', cat: 'small talk' },
+            { fi: 'Voitko toistaa, kiitos?', en: 'Could you repeat, please?', cat: 'classroom' },
+            { fi: 'En ymmärrä vielä hyvin suomea.', en: 'I do not understand Finnish well yet.', cat: 'classroom' },
+            { fi: 'Hyvää päivänjatkoa!', en: 'Have a nice day!', cat: 'greetings' },
+            { fi: 'Haluaisin ostaa kukkia.', en: 'I would like to buy flowers.', cat: 'shopping' },
+            { fi: 'Missä on kauneushoitola?', en: 'Where is the beauty salon?', cat: 'shopping' },
+            { fi: 'Tarvitsen apua.', en: 'I need help.', cat: 'survival' },
+            { fi: 'Olen opiskelija.', en: 'I am a student.', cat: 'self' },
+            { fi: 'Pidän taiteesta ja musiikista.', en: 'I like art and music.', cat: 'small talk' },
+            { fi: 'Kiitos paljon!', en: 'Thank you very much!', cat: 'greetings' }
+        ];
+        const categories = ['all','greetings','survival','self','food','small talk','classroom','shopping'];
+
+        function renderCategories() {
+            const bar = $('#catBar');
+            bar.innerHTML = '';
+            categories.forEach((c, i) => {
+                const b = document.createElement('div');
+                b.className = 'pill';
+                b.textContent = c;
+                if (i === 0) b.style.borderColor = 'rgba(236,72,153,0.8)';
+                b.addEventListener('click', () => filterCards(c));
+                bar.appendChild(b);
+            });
+        }
+
+        function filterCards(cat) {
+            const list = cat === 'all' ? cards : cards.filter(c => c.cat === cat);
+            drawCards(list);
+        }
+
+        function drawCards(list) {
+            const grid = $('#cardGrid');
+            grid.innerHTML = '';
+            list.forEach((c) => {
+                const el = document.createElement('div');
+                el.className = 'flashcard';
+                el.innerHTML = `
+                    <div class="flash-top">
+                        <div class="fi">${c.fi}</div>
+                        <span class="tag">${c.cat}</span>
+                    </div>
+                    <div class="en">${c.en}</div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button class="btn small ghost speak" data-text="${c.fi}">Speak</button>
+                        <button class="btn small alt addxp">+5 XP</button>
+                    </div>
+                `;
+                grid.appendChild(el);
+            });
+        }
+
+        function shuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Numbers quiz
+        const numMap = {
+            0:'nolla',1:'yksi',2:'kaksi',3:'kolme',4:'neljä',5:'viisi',6:'kuusi',7:'seitsemän',8:'kahdeksan',9:'yhdeksän',10:'kymmenen',
+            11:'yksitoista',12:'kaksitoista',13:'kolmetoista',14:'neljätoista',15:'viisitoista',16:'kuusitoista',17:'seitsemäntoista',18:'kahdeksantoista',19:'yhdeksäntoista',
+            20:'kaksikymmentä',30:'kolmekymmentä',40:'neljäkymmentä',50:'viisikymmentä',60:'kuusikymmentä',70:'seitsemänkymmentä',80:'kahdeksankymmentä',90:'yhdeksänkymmentä'
+        };
+        function finnishNumber(n) {
+            if (n <= 20 || n % 10 === 0) return numMap[n];
+            const tens = Math.floor(n / 10) * 10;
+            const ones = n % 10;
+            return numMap[tens] + numMap[ones];
+        }
+        let currentNum = 0;
+        function newNumber() {
+            currentNum = Math.floor(Math.random()*89)+11; // 11..99
+            $('#numTarget').textContent = currentNum;
+            $('#numAnswer').value = '';
+            $('#numFeedback').textContent = 'Use lowercase, no hyphens.';
+        }
+
+        // Reading mini
+        const readings = [
+            { text: 'Hei! Olen Amina. Asun Turussa ja opiskelen suomea kurssilla. Menen bussilla kouluun joka arkipäivä.',
+              q: 'Miten Amina menee kouluun?', choices: ['Autolla','Bussilla','Junalla'], correct: 1 },
+            { text: 'Kauppa on auki arkisin kello 9–21 ja viikonloppuna 10–18. Tervetuloa!',
+              q: 'Milloin kauppa aukeaa lauantaina?', choices: ['kello 9','kello 10','kello 8'], correct: 1 },
+            { text: 'Huomenna on sadepäivä, joten ota sateenvarjo. Lämpötila on noin +5 astetta.',
+              q: 'Millaista sää on huomenna?', choices: ['Aurinkoinen','Luminen','Sateinen'], correct: 2 },
+            { text: 'Tervetuloa kauneushoitolaan! Meillä on kylpy, hieronta ja kasvohoito. Soita ja varaa aika.',
+              q: 'Mitä palveluja kauneushoitola tarjoaa?', choices: ['Vain kylpy','Kylpy ja hieronta','Kylpy, hieronta ja kasvohoito'], correct: 2 },
+            { text: 'Kukkakauppa on auki arkisin 8-18. Meillä on ruusuja, tulppaneja ja orkideoja. Tervetuloa!',
+              q: 'Mikä kukkakauppa on auki?', choices: ['Arkisin 8-18','Viikonloppuna 8-18','Arkisin 9-17'], correct: 0 }
+        ];
+
+        function newReading() {
+            const r = readings[Math.floor(Math.random()*readings.length)];
+            $('#readText').textContent = r.text;
+            $('#readQuestion').textContent = r.q;
+            const box = $('#readChoices');
+            box.innerHTML = '';
+            r.choices.forEach((c, i) => {
+                const btn = document.createElement('div');
+                btn.className = 'choice';
+                btn.textContent = c;
+                btn.addEventListener('click', () => {
+                    if (i === r.correct) { btn.classList.add('correct'); updateXP(10); burstConfetti(); }
+                    else { btn.classList.add('wrong'); }
+                });
+                box.appendChild(btn);
+            });
+        }
+
+        // Listening mini (TTS-based)
+        const listenItems = [
+            { say: 'Anteeksi, paljonko kello on? Kello on viisitoista yli kolme.', q: 'Paljonko kello on?', choices: ['3:15','2:45','4:15'], correct: 0 },
+            { say: 'Moikka! Tänään kokous alkaa kello yhdeksältä kolmannessa kerroksessa.', q: 'Milloin kokous alkaa?', choices: ['8:00','9:00','10:00'], correct: 1 },
+            { say: 'Hei! Linja 7 ei kulje tänään. Käytä linjaa 3.', q: 'Mikä linja ei kulje?', choices: ['3','7','30'], correct: 1 },
+            { say: 'Tervetuloa kukkakauppaan! Meillä on kauniita ruusuja ja tulppaneja. Hinta on kymmenen euroa.', q: 'Mikä on kukkien hinta?', choices: ['5 euroa','10 euroa','15 euroa'], correct: 1 },
+            { say: 'Kauneushoitola on auki arkisin kello 9-19. Soita ja varaa aika hierontaan.', q: 'Milloin kauneushoitola on auki?', choices: ['9-17','9-19','10-18'], correct: 1 }
+        ];
+        let currentListen = null;
+        function newListen() {
+            currentListen = listenItems[Math.floor(Math.random()*listenItems.length)];
+            $('#listenQuestion').textContent = currentListen.q;
+            const box = $('#listenChoices');
+            box.innerHTML = '';
+            currentListen.choices.forEach((c, i) => {
+                const btn = document.createElement('div');
+                btn.className = 'choice';
+                btn.textContent = c;
+                btn.addEventListener('click', () => {
+                    if (i === currentListen.correct) { btn.classList.add('correct'); updateXP(10); burstConfetti(); }
+                    else { btn.classList.add('wrong'); }
+                });
+                box.appendChild(btn);
+            });
+        }
+
+        // Speaking prompts
+        const prompts = [
+            'Describe your daily routine in Finnish.',
+            'Tell about your hometown and what you like there.',
+            'You are at the doctor. Explain what is wrong and ask for advice.',
+            'Call a friend and invite them to a picnic. Give details.',
+            'Complain about a broken product in a store and ask for help.',
+            'Explain how to get from your home to your school or work.',
+            'You are at a beauty salon. Describe what service you want.',
+            'You are buying flowers. Ask about different types and prices.',
+            'You are at a café with friends. Order drinks and food.',
+            'You are shopping for clothes. Ask about sizes and colors.'
+        ];
+        function newPrompt() {
+            const p = prompts[Math.floor(Math.random()*prompts.length)];
+            $('#prompt').textContent = p;
+        }
+        let timerId = null, timeLeft = 120;
+        function startTimer() {
+            clearInterval(timerId);
+            timeLeft = 120; updateTimer();
+            timerId = setInterval(() => {
+                timeLeft--; updateTimer();
+                if (timeLeft <= 0) { clearInterval(timerId); updateXP(10); burstConfetti(); }
+            }, 1000);
+        }
+        function updateTimer() {
+            const m = String(Math.floor(timeLeft/60)).padStart(2,'0');
+            const s = String(timeLeft%60).padStart(2,'0');
+            $('#timer').textContent = `${m}:${s}`;
+        }
+
+        // Writing practice
+        const writePrompts = [
+            'Write a message to your teacher: you are sick and cannot come to class.',
+            'Describe your weekend in 4–6 sentences.',
+            'Write a short advertisement to sell a used bicycle.',
+            'Write an email to a friend about your new job.',
+            'Write a message to a beauty salon to book an appointment.',
+            'Write a short text about your favorite hobby or activity.',
+            'Write a message to a friend inviting them to go shopping.',
+            'Write a short review of a restaurant or café you visited.'
+        ];
+        function loadWritePrompts() {
+            const sel = $('#writePrompt');
+            sel.innerHTML = '';
+            writePrompts.forEach((p, i) => {
+                const opt = document.createElement('option');
+                opt.value = String(i); opt.textContent = p; sel.appendChild(opt);
+            });
+        }
+        function updateWordCount() {
+            const text = $('#writeArea').value.trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            $('#wordCount').textContent = words + ' words';
+            const hint = $('#rangeHint');
+            if (words >= 60 && words <= 120) { hint.textContent = 'Great range! 60–120 words ✅'; hint.className = 'tip success'; }
+            else if (words === 0) { hint.textContent = 'Aim for 60–120 words. Keep sentences short.'; hint.className = 'tip'; }
+            else if (words < 60) { hint.textContent = 'Add more details: where, when, who, why.'; hint.className = 'tip warning'; }
+            else { hint.textContent = 'Too long for YKI basic tasks. Trim to key points.'; hint.className = 'tip warning'; }
+        }
+
+        // Quick quiz from cards (multiple choice)
+        function quizFromCards() {
+            const sample = shuffle(cards.slice()).slice(0, 1)[0];
+            const distractors = shuffle(cards.filter(c => c !== sample)).slice(0, 3).map(c => c.en);
+            const choices = shuffle([sample.en, ...distractors]);
+            const question = document.createElement('div');
+            question.className = 'card';
+            question.innerHTML = `<div style="font-weight:800; margin-bottom:8px;">What does "${sample.fi}" mean?</div>`;
+            const box = document.createElement('div');
+            box.className = 'choices';
+            choices.forEach((c) => {
+                const btn = document.createElement('div');
+                btn.className = 'choice'; btn.textContent = c;
+                btn.addEventListener('click', () => {
+                    if (c === sample.en) { btn.classList.add('correct'); updateXP(10); burstConfetti(); }
+                    else btn.classList.add('wrong');
+                    setTimeout(() => question.remove(), 1200);
+                });
+                box.appendChild(btn);
+            });
+            $('#flashcards').appendChild(question);
+            question.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Fun quiz system
+        const funQuizQuestions = [
+            { q: 'What does "kiitos" mean?', choices: ['Please','Thank you','Goodbye'], correct: 1 },
+            { q: 'How do you say "I am" in Finnish?', choices: ['Minä olen','Sinä olet','Hän on'], correct: 0 },
+            { q: 'What is "kukka" in English?', choices: ['Book','Flower','House'], correct: 1 },
+            { q: 'How do you say "beautiful" in Finnish?', choices: ['Kaunis','Hyvä','Iso'], correct: 0 },
+            { q: 'What does "kauneushoitola" mean?', choices: ['Beauty salon','Hair salon','Nail salon'], correct: 0 },
+            { q: 'How do you say "I like" in Finnish?', choices: ['Minä tykkään','Minä pidän','Minä haluan'], correct: 1 },
+            { q: 'What is "ruusu" in English?', choices: ['Rose','Tulip','Daisy'], correct: 0 },
+            { q: 'How do you say "friend" in Finnish?', choices: ['Ystävä','Perhe','Kaveri'], correct: 0 },
+            { q: 'What does "vapaa-aika" mean?', choices: ['Work time','Free time','Study time'], correct: 1 },
+            { q: 'How do you say "shopping" in Finnish?', choices: ['Ostokset','Kauppa','Ostaminen'], correct: 0 }
+        ];
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+        let totalQuizQuestions = 0;
+
+        function loadQuiz() {
+            const question = funQuizQuestions[currentQuizIndex];
+            $('#quizQuestion').textContent = question.q;
+            const box = $('#quizChoices');
+            box.innerHTML = '';
+            question.choices.forEach((c, i) => {
+                const btn = document.createElement('div');
+                btn.className = 'choice'; btn.textContent = c;
+                btn.addEventListener('click', () => {
+                    if (i === question.correct) { 
+                        btn.classList.add('correct'); 
+                        quizScore++; 
+                        updateXP(15); 
+                        burstConfetti(); 
+                    } else { 
+                        btn.classList.add('wrong'); 
+                    }
+                    totalQuizQuestions++;
+                    updateQuizScore();
+                    setTimeout(() => {
+                        btn.classList.remove('correct', 'wrong');
+                    }, 1500);
+                });
+                box.appendChild(btn);
+            });
+        }
+
+        function nextQuiz() {
+            currentQuizIndex = (currentQuizIndex + 1) % funQuizQuestions.length;
+            loadQuiz();
+        }
+
+        function updateQuizScore() {
+            $('#quizScore').textContent = `Score: ${quizScore}/${totalQuizQuestions}`;
+        }
+
+        // Event wiring
+        document.addEventListener('click', (e) => {
+            const t = e.target;
+            if (t.matches && t.matches('.speak')) {
+                speak(t.getAttribute('data-text'));
+            }
+            if (t.matches && t.matches('.addxp')) { updateXP(5); }
+        });
+
+        $('#shuffleCards').addEventListener('click', () => {
+            drawCards(shuffle(cards.slice())); updateXP(2);
+        });
+        $('#quizFromCards').addEventListener('click', quizFromCards);
+        $('#resetProgress').addEventListener('click', () => { updateXP(-state.xp); });
+
+        // Numbers
+        $('#newNumber').addEventListener('click', newNumber);
+        $('#numAnswer').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const ans = e.target.value.trim().toLowerCase();
+                const correct = finnishNumber(currentNum);
+                if (ans === correct) { $('#numFeedback').textContent = '✅ Correct! ' + correct; updateXP(10); burstConfetti(); newNumber(); }
+                else { $('#numFeedback').textContent = '❌ Try again.'; }
+            }
+        });
+
+        // Speaking
+        $('#newPrompt').addEventListener('click', () => { newPrompt(); updateXP(2); });
+        $('#startTimer').addEventListener('click', startTimer);
+        $('#sayPrompt').addEventListener('click', () => speak($('#prompt').textContent, 'en-US'));
+
+        // Writing
+        $('#writeArea').addEventListener('input', updateWordCount);
+        $('#saveDraft').addEventListener('click', () => {
+            const key = 'draft_' + $('#writePrompt').value;
+            localStorage.setItem(key, $('#writeArea').value);
+            updateXP(5);
+        });
+        $('#clearDraft').addEventListener('click', () => {
+            $('#writeArea').value = ''; updateWordCount();
+        });
+        $('#writePrompt').addEventListener('change', () => {
+            const key = 'draft_' + $('#writePrompt').value;
+            $('#writeArea').value = localStorage.getItem(key) || '';
+            updateWordCount();
+        });
+
+        // Reading and Listening
+        $('#playClip').addEventListener('click', () => {
+            if (!currentListen) newListen();
+            speak(currentListen.say, 'fi-FI');
+        });
+
+        // Quiz
+        $('#nextQuiz').addEventListener('click', nextQuiz);
+
+        // Init
+        (function init() {
+            updateXP(0);
+            renderCategories();
+            drawCards(cards);
+            newNumber();
+            newReading();
+            newListen();
+            newPrompt();
+            loadWritePrompts();
+            loadQuiz();
+            $('#writeArea').value = localStorage.getItem('draft_0') || '';
+            updateWordCount();
+        })();
+    </script>
+</body>
+</html>
+
+
